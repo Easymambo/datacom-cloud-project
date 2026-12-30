@@ -1,1 +1,27 @@
+name: Datacom Cloud Project Workflow
 
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Run Cloud Project Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display project information
+        run: echo "Welcome to the Datacom Cloud Project!"
+
+      - name: Verify workflow
+        run: echo "GitHub Actions workflow completed successfully!"
